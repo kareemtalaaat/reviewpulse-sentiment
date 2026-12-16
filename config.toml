@@ -1,0 +1,36 @@
+# ReviewPulse: every tunable value and path lives here.
+
+[paths]
+train = "data/processed/train.csv"
+val = "data/processed/val.csv"
+test = "data/processed/test.csv"
+metrics = "reports/metrics.json"
+ablation = "reports/ablation.csv"
+errors = "reports/errors_to_review.csv"
+predictions = "reports/test_predictions.csv"
+
+[data]
+text_column = "text"
+label_column = "label"
+language_column = "language"
+positive_label = "positive"
+negative_label = "negative"
+
+[split]
+seed = 42          # the seed the dataset was split with; the test set is opened once
+
+[features]
+variants = ["raw", "clean", "arabic_norm", "char_ngrams"]
+word_ngram_range = [1, 2]
+char_ngram_range = [2, 5]
+min_df = 2
+max_features = 200000
+
+[model]
+C = 2.0
+max_iter = 3000
+class_weight = "balanced"
+
+[bootstrap]
+n_resamples = 1000
+confidence = 0.95
