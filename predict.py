@@ -47,10 +47,12 @@ def main():
     else:
         pipe, variant = train_and_save(cfg)
 
-    proba = pipe.predict_proba(docs)[:, list(pipe.classes_).index("positive")]
-    for doc, p in zip(docs, proba):
-        label = "positive" if p >= 0.5 else "negative"
-        print(json.dumps({"label": label, "p_positive": round(float(p), 4),
+    proba = pipe.predict_proba(docs)
+    classes = list(pipe.classes_)
+    for doc, row in zip(docs, proba):
+        best = int(row.argmax())
+        print(json.dumps({"label": classes[best],
+                          "probabilities": {c: round(float(p), 4) for c, p in zip(classes, row)},
                           "model": variant, "text": doc}, ensure_ascii=False))
 
 

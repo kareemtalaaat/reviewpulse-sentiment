@@ -1,33 +1,39 @@
 {
- "total": 54056,
- "arabic_neutral_dropped": 12201,
+ "total": 1600,
  "train": {
-  "rows": 37839,
-  "ar_negative": 5757,
-  "ar_positive": 29982,
-  "en_negative": 1050,
-  "en_positive": 1050
+  "rows": 1120,
+  "ar_negative": 187,
+  "ar_neutral": 186,
+  "ar_positive": 187,
+  "en_negative": 187,
+  "en_neutral": 186,
+  "en_positive": 187
  },
  "val": {
-  "rows": 2434,
-  "ar_negative": 370,
-  "ar_positive": 1928,
-  "en_negative": 68,
-  "en_positive": 68
+  "rows": 240,
+  "ar_negative": 40,
+  "ar_neutral": 40,
+  "ar_positive": 40,
+  "en_negative": 40,
+  "en_neutral": 40,
+  "en_positive": 40
  },
  "test": {
-  "rows": 13783,
-  "ar_negative": 2097,
-  "ar_positive": 10922,
-  "en_negative": 382,
-  "en_positive": 382
+  "rows": 240,
+  "ar_negative": 40,
+  "ar_neutral": 40,
+  "ar_positive": 40,
+  "en_negative": 40,
+  "en_neutral": 40,
+  "en_positive": 40
  },
  "by_language": {
-  "ar": 51056,
-  "en": 3000
+  "ar": 800,
+  "en": 800
  },
  "by_label": {
-  "positive": 44332,
-  "negative": 9724
+  "negative": 534,
+  "positive": 534,
+  "neutral": 532
  }
 }

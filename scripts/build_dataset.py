@@ -1,4 +1,10 @@
-"""Assemble the bilingual ReviewPulse dataset from public sources. Arabic: LABR (Large-scale Arabic Book Reviews), ratings 1-5 from Goodreads. 1-2 -> negative, 4-5 -> positive, 3 dropped (neutral, no clear side). English: UCI "Sentiment Labelled Sentences" (Amazon, IMDb, Yelp), 0 -> negative, 1 -> positive. Split: 70/15/15 stratified by (language, label) with seed 42, so both languages and both classes appear in every split. Written to data/processed/."""
+"""Assemble the bilingual ReviewPulse dataset: 800 Arabic and 800 English reviews.
+
+Arabic: LABR (Goodreads book reviews). 1-2 stars negative, 3 neutral, 4-5 positive.
+English: Amazon Reviews Multi, English split. 0-1 negative, 2 neutral, 3-4 positive.
+The same three-way rule is applied to both languages. The English rows are fetched by
+scripts/fetch_english.py and cached in data/raw/amazon_en_rows.json.
+"""
 import json
 import os
 
@@ -8,65 +14,60 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
 OUT = os.path.join(ROOT, "data", "processed")
 SEED = 42
+PER_LANGUAGE = 800
+PER_CLASS = {"negative": 267, "neutral": 266, "positive": 267}
+ARABIC_MAP = {1: "negative", 2: "negative", 3: "neutral", 4: "positive", 5: "positive"}
+ENGLISH_MAP = {0: "negative", 1: "negative", 2: "neutral", 3: "positive", 4: "positive"}
 
 
-def load_arabic():
+def arabic_rows():
     df = pd.read_csv(os.path.join(RAW, "labr-reviews.tsv"), sep="\t",
                      names=["rating", "review_id", "user_id", "book_id", "text"],
                      dtype={"rating": int}, on_bad_lines="skip")
     df["text"] = df["text"].astype(str).str.strip()
-    df = df[df["text"].str.len() > 0]
-    mapping = {1: "negative", 2: "negative", 4: "positive", 5: "positive"}
-    dropped = int((df["rating"] == 3).sum())
-    df = df[df["rating"].isin(mapping)]
-    out = pd.DataFrame({
-        "text": df["text"].values,
-        "label": [mapping[r] for r in df["rating"]],
-        "language": "ar",
-        "source": "LABR (Goodreads book reviews)",
-    })
-    return out, dropped
+    df = df[(df["text"].str.len() > 0) & (df["rating"].isin(ARABIC_MAP))]
+    df["label"] = df["rating"].map(ARABIC_MAP)
+    out = []
+    for label, want in PER_CLASS.items():
+        part = df[df["label"] == label].sample(n=want, random_state=SEED)
+        out.append(pd.DataFrame({"text": part["text"].values, "label": label,
+                                 "language": "ar", "source": "LABR (Goodreads book reviews)"}))
+    return pd.concat(out, ignore_index=True)
 
 
-def load_english():
-    frames = []
-    for fname, name in (("amazon_cells_labelled.txt", "Amazon reviews"),
-                        ("imdb_labelled.txt", "IMDb reviews"),
-                        ("yelp_labelled.txt", "Yelp reviews")):
-        path = os.path.join(RAW, "sentiment labelled sentences", fname)
-        rows = []
-        with open(path, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                line = line.rstrip("\n")
-                if not line.strip() or "\t" not in line:
-                    continue
-                text, label = line.rsplit("\t", 1)
-                rows.append((text.strip(), "positive" if label.strip() == "1" else "negative"))
-        frames.append(pd.DataFrame(rows, columns=["text", "label"]).assign(
-            language="en", source=name))
-    return pd.concat(frames, ignore_index=True), 0
+def english_rows():
+    rows = json.load(open(os.path.join(RAW, "amazon_en_rows.json"), encoding="utf-8"))
+    df = pd.DataFrame([{"text": str(r["text"]).strip(), "label": ENGLISH_MAP[r["label"]]}
+                       for r in rows if str(r["text"]).strip()])
+    out = []
+    for label, want in PER_CLASS.items():
+        part = df[df["label"] == label].sample(n=want, random_state=SEED)
+        out.append(pd.DataFrame({"text": part["text"].values, "label": label,
+                                 "language": "en", "source": "Amazon Reviews Multi (English)"}))
+    return pd.concat(out, ignore_index=True)
 
 
 def split(df):
-    parts = {}
-    for name, frac in (("train", 0.70), ("val", 0.15)):
-        picked = []
-        for _, group in df.groupby(["language", "label"], sort=True):
-            picked.append(group.sample(frac=frac, random_state=SEED))
-        parts[name] = pd.concat(picked)
-        df = df.drop(parts[name].index)
-    parts["test"] = df
-    return parts
+    """70/15/15 split, taken inside each (language, label) group so every split is balanced."""
+    train_parts, val_parts, test_parts = [], [], []
+    for _, group in df.groupby(["language", "label"], sort=True):
+        group = group.sample(frac=1.0, random_state=SEED)
+        n = len(group)
+        n_train = int(round(0.70 * n))
+        n_val = int(round(0.15 * n))
+        train_parts.append(group.iloc[:n_train])
+        val_parts.append(group.iloc[n_train:n_train + n_val])
+        test_parts.append(group.iloc[n_train + n_val:])
+    return {"train": pd.concat(train_parts), "val": pd.concat(val_parts),
+            "test": pd.concat(test_parts)}
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    ar, dropped_neutral = load_arabic()
-    en, _ = load_english()
-    data = pd.concat([ar, en], ignore_index=True)
+    data = pd.concat([arabic_rows(), english_rows()], ignore_index=True)
     data = data.sample(frac=1.0, random_state=SEED).reset_index(drop=True)
     parts = split(data)
-    counts = {"total": len(data), "arabic_neutral_dropped": dropped_neutral}
+    counts = {"total": len(data)}
     for name, part in parts.items():
         part.to_csv(os.path.join(OUT, f"{name}.csv"), index=False)
         counts[name] = {"rows": len(part),
@@ -74,8 +75,7 @@ def main():
                            part.groupby(["language", "label"]).size().items()}}
     counts["by_language"] = {k: int(v) for k, v in data["language"].value_counts().items()}
     counts["by_label"] = {k: int(v) for k, v in data["label"].value_counts().items()}
-    with open(os.path.join(OUT, "counts.json"), "w") as fh:
-        json.dump(counts, fh, indent=1)
+    json.dump(counts, open(os.path.join(OUT, "counts.json"), "w"), indent=1)
     print(json.dumps(counts, indent=1))
 
 
