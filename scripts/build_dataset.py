@@ -1,12 +1,4 @@
-"""Assemble the bilingual ReviewPulse dataset from public sources.
-
-Arabic: LABR (Large-scale Arabic Book Reviews), ratings 1-5 from Goodreads.
-    1-2 -> negative, 4-5 -> positive, 3 dropped (neutral, no clear side).
-English: UCI "Sentiment Labelled Sentences" (Amazon, IMDb, Yelp), 0 -> negative, 1 -> positive.
-
-Split: 70/15/15 stratified by (language, label) with seed 42, so both languages
-and both classes appear in every split. Written to data/processed/.
-"""
+"""Assemble the bilingual ReviewPulse dataset from public sources. Arabic: LABR (Large-scale Arabic Book Reviews), ratings 1-5 from Goodreads. 1-2 -> negative, 4-5 -> positive, 3 dropped (neutral, no clear side). English: UCI "Sentiment Labelled Sentences" (Amazon, IMDb, Yelp), 0 -> negative, 1 -> positive. Split: 70/15/15 stratified by (language, label) with seed 42, so both languages and both classes appear in every split. Written to data/processed/."""
 import json
 import os
 

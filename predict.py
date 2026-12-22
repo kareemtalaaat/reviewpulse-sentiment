@@ -1,8 +1,4 @@
-"""Score review text from the command line.
-
-    python predict.py "Delivery was fast and the box was sealed"
-    python predict.py --file reviews.txt      # one review per line
-"""
+"""Score review text from the command line. python predict.py "Delivery was fast and the box was sealed" python predict.py --file reviews.txt # one review per line"""
 import argparse
 import json
 import os
@@ -18,8 +14,7 @@ MODEL_PATH = "models/reviewpulse.joblib"
 
 
 def train_and_save(cfg):
-    """Fit the chosen variant on train+val and save it. Called by predict.py when
-    no saved model exists, so a fresh clone can score without a separate step."""
+    """Fit the chosen variant on train+val and save it. Called by predict.py when no saved model exists, so a fresh clone can score without a separate step."""
     import joblib
     from src.train import load, make_pipeline
     train, val = load(cfg, "train"), load(cfg, "val")

@@ -1,8 +1,4 @@
-"""Tag the model's test errors by hand-written heuristics and write a report.
-
-The tags are a reading aid, not a measurement: each one is a simple rule that a
-reviewer can check against the rows in reports/errors_to_review.csv.
-"""
+"""Tag the model's test errors by hand-written heuristics and write a report. The tags are a reading aid, not a measurement: each one is a simple rule that a reviewer can check against the rows in reports/errors_to_review.csv."""
 import json
 import os
 import re

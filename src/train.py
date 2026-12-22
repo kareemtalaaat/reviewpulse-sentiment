@@ -1,9 +1,4 @@
-"""Baselines, preprocessing ablation, and one pass over the test set.
-
-Discipline: the ablation and the model choice are decided on the validation split.
-The test set is scored once, at the end, for the chosen variant and for two dummy
-baselines, and the numbers in reports/metrics.json are exactly what that produced.
-"""
+"""Baselines, preprocessing ablation, and one pass over the test set. Discipline: the ablation and the model choice are decided on the validation split. The test set is scored once, at the end, for the chosen variant and for two dummy baselines, and the numbers in reports/metrics.json are exactly what that produced."""
 import json
 import os
 import sys
@@ -78,7 +73,7 @@ def main():
     train, val, test = load(cfg, "train"), load(cfg, "val"), load(cfg, "test")
     os.makedirs(os.path.dirname(cfg.path("metrics")), exist_ok=True)
 
-    # --- 1. preprocessing ablation, decided on validation macro F1 -------------
+                                                                                 
     force = "--force" in sys.argv
     cv_path = os.path.join(os.path.dirname(cfg.path("metrics")), "cv.json")
     ablation = []
@@ -102,7 +97,7 @@ def main():
     best_variant = ablation_df.iloc[0]["variant"]
     print("chosen variant:", best_variant, flush=True)
 
-    # --- 2. CV macro F1 on the training data only -----------------------------
+                                                                                
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
     fold_scores = []
     if os.path.exists(cv_path) and not force:
@@ -117,7 +112,7 @@ def main():
     with open(cv_path, "w") as fh:
         json.dump({"variant": best_variant, "fold_scores": fold_scores}, fh, indent=1)
 
-    # --- 3. refit on train+val, score the test set once -----------------------
+                                                                                
     fit_df = pd.concat([train, val], ignore_index=True)
     final = make_pipeline(cfg, best_variant)
     final.fit(fit_df["text"], fit_df["label"])
@@ -129,7 +124,7 @@ def main():
     cm = confusion_matrix(y_true, pred, labels=LABELS)
     report = classification_report(y_true, pred, labels=LABELS, output_dict=True, digits=4)
 
-    # bootstrap CI over test rows
+                                 
     rng = np.random.default_rng(SEED)
     n = len(y_true)
     boots = []
@@ -139,7 +134,7 @@ def main():
     lo, hi = np.percentile(boots, [(1 - cfg.bootstrap["confidence"]) / 2 * 100,
                                    (1 + cfg.bootstrap["confidence"]) / 2 * 100])
 
-    # dummy baselines for reference
+                                   
     dummies = {}
     for strategy in ("most_frequent", "stratified"):
         d = DummyClassifier(strategy=strategy, random_state=SEED)
@@ -173,7 +168,7 @@ def main():
     with open(cfg.path("metrics"), "w") as fh:
         json.dump(metrics, fh, indent=1)
 
-    # --- 4. artefacts a reviewer can read -------------------------------------
+                                                                                
     test_out = test.copy()
     test_out["predicted"] = pred
     test_out["p_positive"] = proba.round(6)
@@ -182,7 +177,7 @@ def main():
     wrong["confidence"] = np.where(wrong["predicted"] == "positive",
                                    wrong["p_positive"], 1 - wrong["p_positive"])
     wrong = wrong.sort_values("confidence", ascending=False)
-    wrong[["language", "source", "label", "predicted", "p_positive", "confidence", "text"]] \
+    wrong[["language", "source", "label", "predicted", "p_positive", "confidence", "text"]]\
         .head(200).to_csv(cfg.path("errors"), index=False)
 
     print(json.dumps({k: metrics[k] for k in
