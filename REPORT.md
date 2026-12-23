@@ -11,9 +11,19 @@ card.
 Built: the dataset (800 + 800, three balanced classes), the preprocessing pipeline with an
 ablation that measures each step, the dummy and TF-IDF baselines, five-fold cross-validation,
 one test pass, per-language and per-class metrics with a 95% bootstrap interval on the
-difference against the dummy, and an error file ready for tagging. Not built: the transformer
-fine-tune, which needs a GPU this machine does not have; the plan is in `TRANSFORMER.md` and no
-number is claimed for it.
+difference against the dummy, and an error file ready for tagging. The multilingual transformer
+fine-tune was run separately on a Colab GPU, from `notebooks/ReviewPulse_Colab_FineTune.ipynb`; its
+numbers are in `reports/metrics_transformer.json` and discussed in `TRANSFORMER.md`.
+
+## The transformer, in one paragraph
+
+The fine-tune (`distilbert-base-multilingual-cased`, three epochs, learning rate 2e-5, max length
+96, seed 42) reached 0.5238 validation macro F1 against the baseline's 0.4969, and 0.4959 test macro
+F1 against the baseline's 0.5136 on the same 240 rows. It wins on validation and loses on test, and
+both differences are smaller than the noise a 240-row test set can resolve: the standard error of an
+accuracy estimate at 0.50 on 240 rows is 0.032, and the test gap is 0.0177. The honest conclusion is
+that the two models are level on this data, not that either is better. The test set was opened once
+and not again.
 
 ## Results
 
@@ -42,4 +52,4 @@ interval that stays clear of zero.
   between variants is not meaningful at this size.
 - The Arabic source is book reviews and the English source is product reviews. A delivery
   complaint in Egyptian dialect is out of domain for both, and the model gets such text wrong.
-- The transformer fine-tune is missing, so this is a baseline result, not a state-of-the-art one.
+- The transformer fine-tune exists and is reported, but on 1,120 training rows it is level with the baseline, so this is still a small-data result rather than a state-of-the-art one.

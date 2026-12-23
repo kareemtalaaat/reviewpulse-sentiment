@@ -1,0 +1,70 @@
+{
+  "model_name": "distilbert-base-multilingual-cased",
+  "seed": 42,
+  "max_length": 96,
+  "epochs": 3,
+  "learning_rate": 2e-05,
+  "batch_size": 16,
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "sizes": {
+    "train": 1120,
+    "val": 240,
+    "test": 240
+  },
+  "baseline_val": {
+    "macro_f1": 0.4968992278405369,
+    "accuracy": 0.49583333333333335,
+    "macro_f1_ar": 0.4746785112638771,
+    "n_ar": 120,
+    "macro_f1_en": 0.5183187408797165,
+    "n_en": 120
+  },
+  "baseline_test": {
+    "macro_f1": 0.5136032448993461,
+    "accuracy": 0.5125,
+    "macro_f1_ar": 0.4656237937283689,
+    "n_ar": 120,
+    "macro_f1_en": 0.560942760942761,
+    "n_en": 120
+  },
+  "transformer_val": {
+    "macro_f1": 0.5238055445602615,
+    "accuracy": 0.525,
+    "macro_f1_ar": 0.4620811003210165,
+    "n_ar": 120,
+    "macro_f1_en": 0.5801029826095404,
+    "n_en": 120
+  },
+  "transformer_test": {
+    "macro_f1": 0.4959184279365427,
+    "accuracy": 0.49583333333333335,
+    "macro_f1_ar": 0.42696259563729444,
+    "n_ar": 120,
+    "macro_f1_en": 0.5503761556279851,
+    "n_en": 120
+  },
+  "per_epoch_validation": [
+    {
+      "epoch": 1.0,
+      "val_macro_f1": 0.27973537230628476,
+      "val_accuracy": 0.37083333333333335,
+      "val_loss": 1.0818216800689697
+    },
+    {
+      "epoch": 2.0,
+      "val_macro_f1": 0.49569065921267175,
+      "val_accuracy": 0.49583333333333335,
+      "val_loss": 1.0135945081710815
+    },
+    {
+      "epoch": 3.0,
+      "val_macro_f1": 0.5238055445602615,
+      "val_accuracy": 0.525,
+      "val_loss": 0.9958913326263428
+    }
+  ]
+}

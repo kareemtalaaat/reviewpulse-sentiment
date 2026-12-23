@@ -57,13 +57,26 @@ because they survive misspellings and dialect spelling that word tokens do not s
 their language, source and true label, ready to tag. The pattern to look for first is neutral
 reviews read as positive: a lukewarm review shares most of its vocabulary with a positive one.
 
-## The transformer, honestly
+## The transformer, run, and what it showed
 
-The brief asks for a multilingual transformer fine-tune next to the baseline. It is **not
-run**, and no transformer number appears anywhere in this repository: this machine has one
-CPU core and about 1 GB of RAM. `TRANSFORMER.md` holds the plan, the subset size, the epochs
-and what the small scale would and would not support. On a free GPU notebook it is about
-fifteen minutes of work.
+The brief asks for a multilingual transformer fine-tune next to the baseline. It has been run on a
+Colab T4 GPU: `distilbert-base-multilingual-cased`, three epochs, learning rate 2e-5, batch 16, max
+length 96, seed 42, on the same 1,120 / 240 / 240 splits. The notebook is
+`notebooks/ReviewPulse_Colab_FineTune.ipynb` and the numbers are in
+`reports/metrics_transformer.json`.
+
+| Model, same 240 test rows | Macro F1 | Accuracy | Arabic | English |
+| --- | --- | --- | --- | --- |
+| TF-IDF baseline, same run | **0.5136** | 0.5125 | 0.4656 | 0.5609 |
+| Multilingual fine-tune | 0.4959 | 0.4958 | 0.4270 | 0.5504 |
+
+On validation the order reverses: 0.5238 for the fine-tune against 0.4969 for the baseline.
+
+**The fine-tune wins on validation by 0.0269 and loses on test by 0.0177, and both differences sit
+inside the noise a 240-row test set can resolve.** The standard error of an accuracy estimate at
+0.50 on 240 rows is 0.032, so the test gap is about half of one standard error. The honest reading
+is that the two models are level on this data. `TRANSFORMER.md` sets out the full argument, the
+per-epoch curve, the error categories and why the test set was not opened a second time.
 
 ## Reproduce
 
@@ -83,4 +96,7 @@ python -m pytest -q
 - `src/train.py` - ablation on validation, CV on train, one test pass, bootstrap intervals
 - `predict.py` - command-line scoring, trains and saves the model when none exists
 - `REPORT.md`, `MODEL_CARD.md`, `LICENSES.md`, `TRANSFORMER.md`
-- `reports/` - metrics, ablation, error tags and the error analysis
+- `notebooks/ReviewPulse_Colab_FineTune.ipynb` - the multilingual fine-tune that was run, with its Trainer block
+- `reports/` - metrics, ablation, error tags and the error analysis, plus the transformer's own
+  `metrics_transformer.json`, `test_predictions_transformer.csv` and
+  `errors_to_review_transformer.csv`
