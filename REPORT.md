@@ -1,5 +1,21 @@
 # ReviewPulse report
 
+## The comparison the model is chosen from
+
+<!-- cv:begin -->
+| Model | Accuracy (mean ± sd) | Macro F1 (mean ± sd) |
+| --- | --- | --- |
+| tfidf_logistic_arabic_norm | 0.5143 ± 0.0219 | 0.5148 ± 0.0217 |
+| tfidf_logistic_raw | 0.5062 ± 0.0229 | 0.5071 ± 0.0224 |
+| tfidf_logistic_clean | 0.5054 ± 0.0230 | 0.5061 ± 0.0227 |
+| tfidf_logistic_char_ngrams | 0.4946 ± 0.0361 | 0.4950 ± 0.0357 |
+| dummy_stratified | 0.3196 ± 0.0054 | 0.3188 ± 0.0052 |
+| dummy_most_frequent | 0.3330 ± 0.0022 | 0.1666 ± 0.0008 |
+
+Five stratified folds on the 1,120 training rows, seed 42, accuracy and macro F1 both reported. The model is chosen from this table alone: **tfidf_logistic_arabic_norm** at macro F1 0.5148. The test set is not used for the choice.
+<!-- cv:end -->
+
+
 ## What was asked and what was built
 
 The brief asks for a bilingual three-class sentiment analyser: at least 800 Arabic and 800
