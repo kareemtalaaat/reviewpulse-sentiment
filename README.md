@@ -24,8 +24,10 @@ Accuracy is 0.5250. The stratified dummy scores 0.2995
 macro F1 on the same split. The test split was previously evaluated during project
 development, so this rerun is a retrospective check.
 
-Arabic macro F1 is 0.4920 and English macro F1
-is 0.5665. See `reports/metrics.json` for class
+Arabic macro F1 is 0.4920 with a bootstrap 95% interval of
+[0.4064, 0.5759], and English macro F1 is 0.5665 with [0.4773, 0.6471] over
+the same 1,000 resamples. The Arabic slice is 120 rows, so its interval is wide and a small
+difference between the languages should not be read as a stable ordering. See `reports/metrics.json` for class
 metrics and the confusion matrix.
 
 ## Data
@@ -65,8 +67,29 @@ with a separate baseline recipe. See `TRANSFORMER.md` and the notebook.
 
 ## Reproduce
 
-Use Python 3.11 and run commands from the project root. The ZIP includes the
-processed splits. If using Git alone, download the source data first as shown below.
+Python 3.11, run from the project root, seed 42 everywhere. The ZIP includes the processed
+splits; a fresh clone does not, so rebuild them first (below) before the steps that read them.
+
+Windows PowerShell
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m scripts.build_dataset
+.venv\Scripts\python.exe -m src.train
+```
+
+macOS and Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m scripts.build_dataset
+python -m src.train
+```
+
+The full command order, on any of the three systems:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -90,9 +113,19 @@ python -m scripts.fetch_english
 python -m scripts.build_dataset
 ```
 
-The English fetch requires internet access. The transformer notebook requires
-its own Colab dependencies and a suitable GPU. The CPU workflow uses the
-processed splits and does not retrain the transformer.
+The English fetch requires internet access. The transformer notebook requires its own
+Colab dependencies, pinned in `requirements-transformer.txt`, and a suitable GPU; the CPU
+workflow uses the processed splits and does not retrain the transformer.
+
+Hardware and runtimes: every CPU number here was recorded on Windows 10
+(Intel64 Family 6 Model 142): 0.32 s to fit the selected pipeline and 0.76 ms per single-review
+prediction over 100 validation reviews, both in `outputs/cpu_benchmark.json`. The whole CPU
+script chain runs in under a minute on that machine. The transformer was trained on a Colab T4
+GPU over three epochs; `TRANSFORMER.md` records the settings.
+
+`predict.py` prints one JSON line per review with the three probabilities and sets
+`low_confidence` (with a warning string) when the top probability is below 0.5, so a review that
+sits between classes is flagged for a human rather than trusted.
 
 ## Limits
 

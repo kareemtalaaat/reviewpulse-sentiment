@@ -126,6 +126,15 @@ def main():
                      - f1_score(y_true[idx], dummy_pred[idx], average="macro"))
     lo, hi = np.percentile(boots, [2.5, 97.5])
     dlo, dhi = np.percentile(diffs, [2.5, 97.5])
+    language_ci = {}
+    for language in sorted(set(test["language"])):
+        mask = (test["language"] == language).values
+        y_lang, p_lang = y_true[mask], pred[mask]
+        draws = []
+        for _ in range(cfg.bootstrap["n_resamples"]):
+            idx = rng.integers(0, len(y_lang), len(y_lang))
+            draws.append(f1_score(y_lang[idx], p_lang[idx], average="macro"))
+        language_ci[language] = [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))]
 
     metrics = {
         "chosen_variant": best_variant,
@@ -138,6 +147,8 @@ def main():
             "macro_f1": float(f1_score(y_true, pred, average="macro")),
             "accuracy": float(accuracy_score(y_true, pred)),
             "bootstrap_ci": [float(lo), float(hi)],
+            "bootstrap_n_resamples": int(cfg.bootstrap["n_resamples"]),
+            "bootstrap_ci_by_language": language_ci,
             "dummy_macro_f1": float(f1_score(y_true, dummy_pred, average="macro")),
             "difference_vs_dummy": float(f1_score(y_true, pred, average="macro")
                                          - f1_score(y_true, dummy_pred, average="macro")),
