@@ -1,0 +1,8 @@
+{
+  "model": "tfidf_logistic_arabic_norm",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "fit_seconds": 0.317664700000023,
+  "single_review_ms_mean": 0.7577670000137005,
+  "validation_reviews": 100
+}

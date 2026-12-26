@@ -1,0 +1,272 @@
+[
+  {
+    "id": 187,
+    "type": "mixed_sentiment",
+    "quote": "Good price. We'll see",
+    "note": "Positive price cue with an uncertain outcome."
+  },
+  {
+    "id": 88,
+    "type": "mixed_sentiment",
+    "quote": "و رغم ان طريقه الكتابه مختلفة",
+    "note": "Praise is followed by a qualification about style."
+  },
+  {
+    "id": 147,
+    "type": "mixed_sentiment",
+    "quote": "durable looking but the colors",
+    "note": "Durability praise competes with a color complaint."
+  },
+  {
+    "id": 226,
+    "type": "negation",
+    "quote": "It does not pull or tug",
+    "note": "Negated negative verbs describe a benefit."
+  },
+  {
+    "id": 237,
+    "type": "mixed_sentiment",
+    "quote": "However, I had to return it",
+    "note": "The return reason outweighs earlier praise in the text."
+  },
+  {
+    "id": 158,
+    "type": "mixed_sentiment",
+    "quote": "works fairly well. The problem",
+    "note": "A positive feature precedes a usability problem."
+  },
+  {
+    "id": 41,
+    "type": "negation",
+    "quote": "مش سهلة ومحتاجة امعان",
+    "note": "Difficulty is negated before praise for deeper meaning."
+  },
+  {
+    "id": 76,
+    "type": "mixed_sentiment",
+    "quote": "أجمل مافيها الأسلوب. لكن أحداث الرواية راكدة",
+    "note": "Style praise contrasts with boredom."
+  },
+  {
+    "id": 235,
+    "type": "mixed_sentiment",
+    "quote": "ONLY LAST ABOUT 4 HOURS BUT OTHER THAN THAT",
+    "note": "Battery criticism and quality praise coexist."
+  },
+  {
+    "id": 168,
+    "type": "negation",
+    "quote": "they do not last very long",
+    "note": "Repeated negated durability signals indicate a complaint."
+  },
+  {
+    "id": 67,
+    "type": "mixed_sentiment",
+    "quote": "متوسطة . معلوماتها غزيرة . قصتها معقولة . طولها ممل",
+    "note": "Balanced judgments include praise and boredom."
+  },
+  {
+    "id": 89,
+    "type": "mixed_sentiment",
+    "quote": "نويت إنقاص النجوم",
+    "note": "An initial objection gives way to strong praise."
+  },
+  {
+    "id": 115,
+    "type": "mixed_sentiment",
+    "quote": "لكن بعتب على الكاتب",
+    "note": "Praise for narrative contrasts with criticism of wording."
+  },
+  {
+    "id": 171,
+    "type": "mixed_sentiment",
+    "quote": "good for light light sanding but nothing more",
+    "note": "Limited usefulness makes the apparent praise qualified."
+  },
+  {
+    "id": 200,
+    "type": "negation",
+    "quote": "but not too small",
+    "note": "Negation qualifies size while the review praises the set."
+  },
+  {
+    "id": 100,
+    "type": "narrative_or_quote",
+    "quote": "لا أعرف إن كانت كذلك",
+    "note": "The review discusses whether the story is true and describes immersion."
+  },
+  {
+    "id": 150,
+    "type": "short_context",
+    "quote": "Very difficult to clean",
+    "note": "A short complaint contains little context for separating neutral from negative."
+  },
+  {
+    "id": 192,
+    "type": "mixed_sentiment",
+    "quote": "However the frame is a total failure",
+    "note": "Strong praise for the cover conflicts with a broken frame."
+  },
+  {
+    "id": 164,
+    "type": "short_context",
+    "quote": "These did not stay up all day",
+    "note": "A brief fit complaint requires interpreting the whole sentence."
+  },
+  {
+    "id": 33,
+    "type": "narrative_or_quote",
+    "quote": "ولكن ربما قد نجد تلك الفئه",
+    "note": "Plot comparison and uncertainty dominate the wording."
+  },
+  {
+    "id": 16,
+    "type": "narrative_or_quote",
+    "quote": "ولكنه ضحك كالبكا",
+    "note": "A literary quotation has sentiment words with a different target."
+  },
+  {
+    "id": 86,
+    "type": "mixed_sentiment",
+    "quote": "بس انا معجبنيش",
+    "note": "Dialect criticism follows praise for the book."
+  },
+  {
+    "id": 201,
+    "type": "mixed_sentiment",
+    "quote": "Love the hat but they do not",
+    "note": "Fit problems compete with explicit praise."
+  },
+  {
+    "id": 227,
+    "type": "mixed_sentiment",
+    "quote": "But they are pricey. In the end",
+    "note": "Price criticism is balanced by willingness to buy again."
+  },
+  {
+    "id": 162,
+    "type": "short_context",
+    "quote": "Plastic housing is of poor finish",
+    "note": "A short quality complaint is easy to underweight."
+  },
+  {
+    "id": 193,
+    "type": "implicit_complaint",
+    "quote": "I don't use it anymore",
+    "note": "The complaint is expressed through consequences."
+  },
+  {
+    "id": 146,
+    "type": "mixed_sentiment",
+    "quote": "I LOVE the cup, but the lid leaked",
+    "note": "The leaking lid conflicts with strong initial praise."
+  },
+  {
+    "id": 72,
+    "type": "short_context",
+    "quote": "كتاب خفيف،، وعملي،، وتنظيمي",
+    "note": "Brief descriptive praise provides few explicit polarity cues."
+  },
+  {
+    "id": 173,
+    "type": "mixed_sentiment",
+    "quote": "havent used it yet....love the size",
+    "note": "Early praise is qualified by lack of experience."
+  },
+  {
+    "id": 175,
+    "type": "implicit_complaint",
+    "quote": "Carb did come damaged/bent",
+    "note": "Technical terms and repair details obscure the complaint."
+  },
+  {
+    "id": 27,
+    "type": "mixed_sentiment",
+    "quote": "رواية قصيرة بعدد صفحاتهاولكن كبيرة بمحتواها",
+    "note": "A contrast between length and value needs context."
+  },
+  {
+    "id": 213,
+    "type": "mixed_sentiment",
+    "quote": "I still can't believe I dropped this much money",
+    "note": "A price complaint precedes a more positive assessment."
+  },
+  {
+    "id": 24,
+    "type": "mixed_sentiment",
+    "quote": "لغتها عذبة ساحرة لذيذة",
+    "note": "Praise for language contrasts with criticism of content."
+  },
+  {
+    "id": 155,
+    "type": "negation",
+    "quote": "Neither of my birds are the least bit interested",
+    "note": "Negative meaning depends on neither and not."
+  },
+  {
+    "id": 149,
+    "type": "mixed_sentiment",
+    "quote": "It was cute, I’m plus size and this fit bad",
+    "note": "Appearance praise is followed by a fit complaint."
+  },
+  {
+    "id": 188,
+    "type": "short_context",
+    "quote": "Havent got my order yet",
+    "note": "A brief delivery complaint has no product description."
+  },
+  {
+    "id": 29,
+    "type": "mixed_sentiment",
+    "quote": "لكن لا ننكر إنه كاتب بارع",
+    "note": "Criticism of commercial writing is followed by praise for storytelling."
+  },
+  {
+    "id": 109,
+    "type": "narrative_or_quote",
+    "quote": "يذكر المواقف التي تدل على عبقريته",
+    "note": "The text describes a historical figure and an author's argument."
+  },
+  {
+    "id": 20,
+    "type": "mixed_sentiment",
+    "quote": "بس ماحستش إنه أضافلي حاجة جديدة",
+    "note": "Humor and enjoyment compete with a lack of new insight."
+  },
+  {
+    "id": 23,
+    "type": "short_context",
+    "quote": "مصرى مضحك",
+    "note": "Two words leave the intended tone ambiguous."
+  },
+  {
+    "id": 75,
+    "type": "short_context",
+    "quote": "وااااو , اثارة وتشويق",
+    "note": "Expressive spelling and a short positive description carry the signal."
+  },
+  {
+    "id": 53,
+    "type": "narrative_or_quote",
+    "quote": "رواية تحكي عن سقوط",
+    "note": "Narrative suffering describes the story subject."
+  },
+  {
+    "id": 81,
+    "type": "short_context",
+    "quote": "راق لي جداا انهيته بيومين",
+    "note": "Dialect spelling and stretched letters express praise."
+  },
+  {
+    "id": 66,
+    "type": "narrative_or_quote",
+    "quote": "لا أعرف لماذا عند قراءتي",
+    "note": "A comparison between books does not state an overall rating."
+  },
+  {
+    "id": 85,
+    "type": "narrative_or_quote",
+    "quote": "عن آلام الآخرين المبرحة",
+    "note": "Painful subject matter may coexist with appreciation of the writing."
+  }
+]

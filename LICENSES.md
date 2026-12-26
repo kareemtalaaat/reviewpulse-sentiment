@@ -21,8 +21,8 @@ commercial clearance.
 
 ## Model
 
-No pre-trained model is shipped. The classifier is TF-IDF plus logistic regression fitted on
-the data above, so its licence is this repository's.
+The CPU classifier uses TF-IDF plus logistic regression. The Colab notebook uses a
+pre-trained multilingual model. Check the model's licence before reuse.
 
 ## What is not committed
 

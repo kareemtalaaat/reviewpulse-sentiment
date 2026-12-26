@@ -4,4 +4,5 @@ __pycache__/
 *.pyc
 .venv/
 reports/test_predictions.csv
+reports/validation_candidates.csv
 data/processed/*.csv

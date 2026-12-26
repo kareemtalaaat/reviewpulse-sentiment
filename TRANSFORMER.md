@@ -1,5 +1,9 @@
 # The fine-tune, and what it did and did not show
 
+This document describes the historical Colab run. Its in-notebook baseline is a
+separate character n-gram model. The current CPU model is selected by training
+cross-validation and is reported in `reports/metrics.json`.
+
 The brief asks for a multilingual transformer fine-tune next to the TF-IDF baseline. It has now
 been run, on a Colab T4 GPU, by the person who owns this account. Every number below comes from
 `reports/metrics_transformer.json`, which the run wrote; nothing here is rounded into something it
@@ -45,20 +49,17 @@ Per-epoch validation, from the same file:
 
 ## The honest reading
 
-**The fine-tune beats the baseline on validation by 0.0269 and loses to it on test by 0.0177.**
-Both differences are inside the noise a 240-row test set can resolve, and this is the part of the
-report worth reading carefully.
+The fine-tune scores higher on validation by 0.0269 and lower on test by 0.0177.
 
 The test set has 240 rows, 80 per class. At an accuracy near 0.50 the standard error of an accuracy
 estimate on 240 rows is `sqrt(0.25 / 240) = 0.032`. The entire test gap is 0.0177 macro F1, about
 half of one standard error. The validation gap is 0.0269, of the same size in the other direction.
-So the correct statement is not "the transformer is worse" and not "the transformer is better": it
-is that **these two models are level on this data, and the test set is too small to separate them.**
+This accuracy calculation does not give a confidence interval for the paired macro F1
+difference. The observed scores alone do not establish equivalence.
 
-The repository's own tuned baseline reaches 0.5558 test macro F1 with a 95% bootstrap interval of
-[0.4901, 0.6158] on the same 240 rows. That interval is about ±0.06 wide, which is three times the
-gap being argued about. A submission that claimed the transformer had won, or lost, on the strength
-of a 0.018 difference would be reporting noise.
+The observed gap is small. A paired uncertainty estimate for the two notebook
+models would be needed to assess the difference directly. The current CPU model
+has separate results in `reports/metrics.json`.
 
 Two further limits, stated plainly:
 

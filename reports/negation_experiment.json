@@ -1,0 +1,27 @@
+{
+  "split": "validation",
+  "training_rows": 1120,
+  "validation_rows": 240,
+  "baseline_variant": "arabic_norm",
+  "baseline_macro_f1": 0.5203976682237679,
+  "negation_macro_f1": 0.5208333333333334,
+  "baseline_accuracy": 0.5208333333333334,
+  "negation_accuracy": 0.5208333333333334,
+  "difference": 0.0004356651095654973,
+  "paired_bootstrap_ci": [
+    -0.03117220586584534,
+    0.03154144802343904
+  ],
+  "per_language": {
+    "ar": {
+      "n": 120,
+      "baseline_macro_f1": 0.47449719807443386,
+      "negation_macro_f1": 0.49192451945616505
+    },
+    "en": {
+      "n": 120,
+      "baseline_macro_f1": 0.564030146560267,
+      "negation_macro_f1": 0.5489099859353024
+    }
+  }
+}

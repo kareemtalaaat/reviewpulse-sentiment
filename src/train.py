@@ -2,6 +2,7 @@
 
 import json
 import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -88,7 +89,8 @@ def main():
         print(json.dumps(row), flush=True)
     ablation_df = pd.DataFrame(ablation).sort_values("val_macro_f1", ascending=False)
     ablation_df.to_csv(cfg.path("ablation"), index=False)
-    best_variant = ablation_df.iloc[0]["variant"]
+    choice = json.loads(Path("reports/cv_comparison.json").read_text(encoding="utf-8"))
+    best_variant = choice["chosen_model"].removeprefix("tfidf_logistic_")
     print("chosen variant:", best_variant, flush=True)
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
@@ -155,9 +157,6 @@ def main():
     test_out = test.copy()
     test_out["predicted"] = pred
     test_out.to_csv(cfg.path("predictions"), index=False)
-    wrong = test_out[test_out["label"] != test_out["predicted"]]
-    wrong[["language", "source", "label", "predicted", "text"]] \
-        .to_csv(cfg.path("errors"), index=False)
 
     print("test macro f1", round(metrics["test"]["macro_f1"], 4),
           "acc", round(metrics["test"]["accuracy"], 4),
@@ -166,7 +165,6 @@ def main():
           "ci", [round(x, 4) for x in metrics["test"]["difference_ci"]])
     print(json.dumps(metrics["test"]["per_language"], indent=1))
     print("confusion", cm.tolist())
-    print("errors:", len(wrong), "of", n)
 
 
 if __name__ == "__main__":

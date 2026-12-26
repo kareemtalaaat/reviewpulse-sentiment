@@ -1,0 +1,46 @@
+﻿validation_id,language,true_label,predicted_label,confidence,error_type,quote,note,proposed_fix
+187,en,neutral,positive,0.7296278971678458,mixed_sentiment,Good price. We'll see,Positive price cue with an uncertain outcome.,Test contrast-aware features around but and لكن.
+88,ar,positive,neutral,0.6878614057846612,mixed_sentiment,و رغم ان طريقه الكتابه مختلفة,Praise is followed by a qualification about style.,Test contrast-aware features around but and لكن.
+147,en,negative,neutral,0.6620906203708838,mixed_sentiment,durable looking but the colors,Durability praise competes with a color complaint.,Test contrast-aware features around but and لكن.
+226,en,positive,negative,0.620096825138669,negation,It does not pull or tug,Negated negative verbs describe a benefit.,Test marking words near English and Arabic negators.
+237,en,positive,neutral,0.6171172828748613,mixed_sentiment,"However, I had to return it",The return reason outweighs earlier praise in the text.,Test contrast-aware features around but and لكن.
+158,en,negative,neutral,0.6075362043601981,mixed_sentiment,works fairly well. The problem,A positive feature precedes a usability problem.,Test contrast-aware features around but and لكن.
+41,ar,neutral,negative,0.5806599396774128,negation,مش سهلة ومحتاجة امعان,Difficulty is negated before praise for deeper meaning.,Test marking words near English and Arabic negators.
+76,ar,neutral,negative,0.5695743919908648,mixed_sentiment,أجمل مافيها الأسلوب. لكن أحداث الرواية راكدة,Style praise contrasts with boredom.,Test contrast-aware features around but and لكن.
+235,en,positive,neutral,0.5661325997520681,mixed_sentiment,ONLY LAST ABOUT 4 HOURS BUT OTHER THAN THAT,Battery criticism and quality praise coexist.,Test contrast-aware features around but and لكن.
+168,en,neutral,negative,0.5645259140567982,negation,they do not last very long,Repeated negated durability signals indicate a complaint.,Test marking words near English and Arabic negators.
+67,ar,neutral,positive,0.5487929840256976,mixed_sentiment,متوسطة . معلوماتها غزيرة . قصتها معقولة . طولها ممل,Balanced judgments include praise and boredom.,Test contrast-aware features around but and لكن.
+89,ar,positive,negative,0.5460304645599883,mixed_sentiment,نويت إنقاص النجوم,An initial objection gives way to strong praise.,Test contrast-aware features around but and لكن.
+115,ar,positive,negative,0.5454052097263903,mixed_sentiment,لكن بعتب على الكاتب,Praise for narrative contrasts with criticism of wording.,Test contrast-aware features around but and لكن.
+171,en,neutral,positive,0.5408279698222418,mixed_sentiment,good for light light sanding but nothing more,Limited usefulness makes the apparent praise qualified.,Test contrast-aware features around but and لكن.
+200,en,positive,neutral,0.5390032331296061,negation,but not too small,Negation qualifies size while the review praises the set.,Test marking words near English and Arabic negators.
+100,ar,positive,neutral,0.5315969756999439,narrative_or_quote,لا أعرف إن كانت كذلك,The review discusses whether the story is true and describes immersion.,Distinguish quoted or story content from the reviewer's judgment.
+150,en,negative,positive,0.5229454211881394,short_context,Very difficult to clean,A short complaint contains little context for separating neutral from negative.,Test character features and collect more short reviews.
+192,en,neutral,positive,0.5175356996510994,mixed_sentiment,However the frame is a total failure,Strong praise for the cover conflicts with a broken frame.,Test contrast-aware features around but and لكن.
+164,en,neutral,negative,0.5174626138492171,short_context,These did not stay up all day,A brief fit complaint requires interpreting the whole sentence.,Test character features and collect more short reviews.
+33,ar,negative,neutral,0.5165091543264364,narrative_or_quote,ولكن ربما قد نجد تلك الفئه,Plot comparison and uncertainty dominate the wording.,Distinguish quoted or story content from the reviewer's judgment.
+16,ar,negative,neutral,0.5149153697696269,narrative_or_quote,ولكنه ضحك كالبكا,A literary quotation has sentiment words with a different target.,Distinguish quoted or story content from the reviewer's judgment.
+86,ar,positive,negative,0.5082125140228984,mixed_sentiment,بس انا معجبنيش,Dialect criticism follows praise for the book.,Test contrast-aware features around but and لكن.
+201,en,positive,neutral,0.5077326209846788,mixed_sentiment,Love the hat but they do not,Fit problems compete with explicit praise.,Test contrast-aware features around but and لكن.
+227,en,positive,neutral,0.5025640197284871,mixed_sentiment,But they are pricey. In the end,Price criticism is balanced by willingness to buy again.,Test contrast-aware features around but and لكن.
+162,en,neutral,negative,0.4965880377821218,short_context,Plastic housing is of poor finish,A short quality complaint is easy to underweight.,Test character features and collect more short reviews.
+193,en,neutral,negative,0.4963561512903719,implicit_complaint,I don't use it anymore,The complaint is expressed through consequences.,Test features for consequences and repair language.
+146,en,negative,neutral,0.4962993844656423,mixed_sentiment,"I LOVE the cup, but the lid leaked",The leaking lid conflicts with strong initial praise.,Test contrast-aware features around but and لكن.
+72,ar,neutral,negative,0.4878872412301667,short_context,كتاب خفيف،، وعملي،، وتنظيمي,Brief descriptive praise provides few explicit polarity cues.,Test character features and collect more short reviews.
+173,en,neutral,positive,0.4867578303514435,mixed_sentiment,havent used it yet....love the size,Early praise is qualified by lack of experience.,Test contrast-aware features around but and لكن.
+175,en,neutral,negative,0.4817114210131636,implicit_complaint,Carb did come damaged/bent,Technical terms and repair details obscure the complaint.,Test features for consequences and repair language.
+27,ar,negative,neutral,0.4815907136569586,mixed_sentiment,رواية قصيرة بعدد صفحاتهاولكن كبيرة بمحتواها,A contrast between length and value needs context.,Test contrast-aware features around but and لكن.
+213,en,positive,negative,0.4762069383585303,mixed_sentiment,I still can't believe I dropped this much money,A price complaint precedes a more positive assessment.,Test contrast-aware features around but and لكن.
+24,ar,negative,neutral,0.4751752599484992,mixed_sentiment,لغتها عذبة ساحرة لذيذة,Praise for language contrasts with criticism of content.,Test contrast-aware features around but and لكن.
+155,en,negative,neutral,0.474909036182105,negation,Neither of my birds are the least bit interested,Negative meaning depends on neither and not.,Test marking words near English and Arabic negators.
+149,en,negative,neutral,0.4733543577066779,mixed_sentiment,"It was cute, I’m plus size and this fit bad",Appearance praise is followed by a fit complaint.,Test contrast-aware features around but and لكن.
+188,en,neutral,positive,0.4686883734422916,short_context,Havent got my order yet,A brief delivery complaint has no product description.,Test character features and collect more short reviews.
+29,ar,negative,neutral,0.4646997060213915,mixed_sentiment,لكن لا ننكر إنه كاتب بارع,Criticism of commercial writing is followed by praise for storytelling.,Test contrast-aware features around but and لكن.
+109,ar,positive,neutral,0.4640598231063419,narrative_or_quote,يذكر المواقف التي تدل على عبقريته,The text describes a historical figure and an author's argument.,Distinguish quoted or story content from the reviewer's judgment.
+20,ar,negative,neutral,0.4615932415983216,mixed_sentiment,بس ماحستش إنه أضافلي حاجة جديدة,Humor and enjoyment compete with a lack of new insight.,Test contrast-aware features around but and لكن.
+23,ar,negative,positive,0.46070847449372,short_context,مصرى مضحك,Two words leave the intended tone ambiguous.,Test character features and collect more short reviews.
+75,ar,neutral,negative,0.4595257402061778,short_context,"وااااو , اثارة وتشويق",Expressive spelling and a short positive description carry the signal.,Test character features and collect more short reviews.
+53,ar,neutral,positive,0.4569145898332568,narrative_or_quote,رواية تحكي عن سقوط,Narrative suffering describes the story subject.,Distinguish quoted or story content from the reviewer's judgment.
+81,ar,positive,negative,0.4556471940922819,short_context,راق لي جداا انهيته بيومين,Dialect spelling and stretched letters express praise.,Test character features and collect more short reviews.
+66,ar,neutral,negative,0.4514700046503029,narrative_or_quote,لا أعرف لماذا عند قراءتي,A comparison between books does not state an overall rating.,Distinguish quoted or story content from the reviewer's judgment.
+85,ar,positive,negative,0.4497869538995638,narrative_or_quote,عن آلام الآخرين المبرحة,Painful subject matter may coexist with appreciation of the writing.,Distinguish quoted or story content from the reviewer's judgment.

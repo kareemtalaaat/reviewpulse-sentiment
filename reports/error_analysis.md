@@ -1,41 +1,32 @@
-# Error analysis
+# Validation error analysis
 
-1560 of 13783 test reviews were misclassified. Confidence is the model's
-probability for the label it chose, so the top rows are the confident mistakes.
+Hand-tagged 45 validation mistakes, including 22 Arabic and 23 English. The sample was selected by confidence within each language. It is not a random sample of all errors.
 
-## Tag counts
+The model was fitted on training rows only. Confidence is the probability assigned to the predicted class. Tags are manual interpretations and may overlap in meaning. Each row has one primary tag.
 
-- contains a negator: 1192
-- positive called negative: 971
-- contrast inside the review: 852
-- negative called positive: 589
-- intensifier or exclamation: 539
-- very short review: 90
+## Primary tags
 
-## Confusion by language
+| Type | Count | Proposed fix |
+| --- | --- | --- |
+| mixed_sentiment | 23 | Test contrast-aware features around but and لكن. |
+| short_context | 8 | Test character features and collect more short reviews. |
+| narrative_or_quote | 7 | Distinguish quoted or story content from the reviewer's judgment. |
+| negation | 5 | Test marking words near English and Arabic negators. |
+| implicit_complaint | 2 | Test features for consequences and repair language. |
 
-- ar: true negative called positive: 580
-- ar: true positive called negative: 776
-- en: true negative called positive: 9
-- en: true positive called negative: 195
+## Examples
 
-## The ten most confident mistakes
+- en, neutral → positive (0.730): “Good price. We'll see” Positive price cue with an uncertain outcome.
+- ar, positive → neutral (0.688): “و رغم ان طريقه الكتابه مختلفة” Praise is followed by a qualification about style.
+- en, positive → negative (0.620): “It does not pull or tug” Negated negative verbs describe a benefit.
+- ar, neutral → negative (0.581): “مش سهلة ومحتاجة امعان” Difficulty is negated before praise for deeper meaning.
+- ar, positive → neutral (0.532): “لا أعرف إن كانت كذلك” The review discusses whether the story is true and describes immersion.
+- ar, negative → neutral (0.517): “ولكن ربما قد نجد تلك الفئه” Plot comparison and uncertainty dominate the wording.
+- en, negative → positive (0.523): “Very difficult to clean” A short complaint contains little context for separating neutral from negative.
+- en, neutral → negative (0.517): “These did not stay up all day” A brief fit complaint requires interpreting the whole sentence.
+- en, neutral → negative (0.496): “I don't use it anymore” The complaint is expressed through consequences.
+- en, neutral → negative (0.482): “Carb did come damaged/bent” Technical terms and repair details obscure the complaint.
 
-- [ar] true negative, predicted positive at 0.997: خمس نجوم للقبح
-- [en] true positive, predicted negative at 0.99: Not too screamy not to masculine but just right.
-- [ar] true negative, predicted positive at 0.99: انا جديدة في عالم الروايات استمتعت بغرابتها
-- [en] true positive, predicted negative at 0.988: We made the drive all the way from North Scottsdale... and I was not one bit disappointed!
-- [ar] true positive, predicted negative at 0.984: لم يكن لدي معرفة بمن هو تركي الدخيل حتى قرأت كتاب بنات الرياض و قرأت تعليق الكاتبة عليه,وعندما قرأت الكتاب أعجبني ككتاب مسلي (خفيف ظريف و لطيف) ليس أكثر ولم يعجبني احساس التعالي الذي تلمحه في الصفحات.
-- [en] true positive, predicted negative at 0.981: Garbo, who showed right off the bat that her talents could carry over from the silent era (I wanted to see some of her silent work, but Netflix doesn't seem to be stocking them.
-- [ar] true negative, predicted positive at 0.974: ممتع قليلاً .
-- [ar] true negative, predicted positive at 0.973: مانمت ليلتها و المراجع اللي رجع لها غازي غزيره وقويه . رائعه وتستحق القراءه
-- [en] true positive, predicted negative at 0.971: Not much dialogue, not much music, the whole film was shot as elaborately and aesthetically like a sculpture.
-- [ar] true positive, predicted negative at 0.968: التقييم لأسلوب الكاتب فقط، أما الكتاب فلم يزد لي شيئًا جديدًا! و أغلب المقالات موضوعها مكرر، ببساطه لم أستمتع كثيرًا أثناء القراءة ! أستطيع القول أنه فقط غير نظرتي لباولو كويلو، و زادني إصرارًا لقراءة روايات باولو.
+## Experiment
 
-## What the tags suggest
-
-The largest single group is Arabic negative reviews called positive: the Arabic
-side of the training data is 5.2 negatives to 1 positive, so the model leans
-positive and the class_weight='balanced' setting only partly offsets it. Short
-reviews are the second group: a four-word review carries little vocabulary, and
-the TF-IDF model has nothing else to go on.
+The negation-marking experiment and its validation results are in `reports/negation_experiment.md`. The validation set informed the proposal, so the result is exploratory. The test set is not used for this experiment.

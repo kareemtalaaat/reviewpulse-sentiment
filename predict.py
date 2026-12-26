@@ -18,7 +18,9 @@ def train_and_save(cfg):
     import joblib
     from src.train import load, make_pipeline
     train, val = load(cfg, "train"), load(cfg, "val")
-    variant = pd.read_csv(cfg.path("ablation")).iloc[0]["variant"]
+    from pathlib import Path
+    choice = json.loads(Path("reports/cv_comparison.json").read_text(encoding="utf-8"))
+    variant = choice["chosen_model"].removeprefix("tfidf_logistic_")
     fit_df = pd.concat([train, val], ignore_index=True)
     pipe = make_pipeline(cfg, variant)
     pipe.fit(fit_df["text"], fit_df["label"])
