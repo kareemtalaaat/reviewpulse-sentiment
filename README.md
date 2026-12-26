@@ -25,9 +25,12 @@ macro F1 on the same split. The test split was previously evaluated during proje
 development, so this rerun is a retrospective check.
 
 Arabic macro F1 is 0.4920 with a bootstrap 95% interval of
-[0.4064, 0.5759], and English macro F1 is 0.5665 with [0.4773, 0.6471] over
-the same 1,000 resamples. The Arabic slice is 120 rows, so its interval is wide and a small
-difference between the languages should not be read as a stable ordering. See `reports/metrics.json` for class
+[0.4064, 0.5759],
+and English macro F1 is 0.5665 with
+[0.4773, 0.6471]
+over the same 1,000 resamples. The Arabic slice is
+120 rows, so its interval is wide and a small difference between the
+languages should not be read as a stable ordering. See `reports/metrics.json` for class
 metrics and the confusion matrix.
 
 ## Data
@@ -41,7 +44,7 @@ See `DATASET_CARD.md` and `LICENSES.md` for provenance and usage limits.
 
 ## Error analysis
 
-`error_analysis.csv` contains 45 manually tagged validation
+`error_analysis.csv` contains the full review text and 45 manually tagged validation
 mistakes, including 22 Arabic and 23 English examples. It is UTF-8 with BOM
 and sorted by predicted-class confidence. Each row includes an evidence quote,
 primary error type, explanation and proposed fix. The sample is selected by
@@ -52,7 +55,9 @@ The negation experiment changes validation macro F1 from
 The paired bootstrap interval for the difference is
 [-0.0312, 0.0315].
 The experiment is exploratory because the same validation examples informed the rule.
-The CV-selected model remains the main model.
+The CV-selected model remains the main model. See
+`reports/negation_experiment.md` for per-language results and
+`reports/error_analysis.md` for tag counts and examples.
 
 The copy in `reports/error_analysis.csv` contains the same rows. The older
 `reports/errors_to_review.csv` and `reports/cv.json` are historical artifacts

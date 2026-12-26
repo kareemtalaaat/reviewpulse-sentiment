@@ -5,9 +5,9 @@
 The selected model is `tfidf_logistic_arabic_norm`, a word TF-IDF pipeline
 with Arabic normalization and balanced logistic regression. It predicts
 negative, neutral or positive from review text. The final fit uses
-1,360 training and validation rows. The saved artifact is a joblib pipeline of about 0.5 MB: a
-word TF-IDF matrix over the vocabulary seen in training plus a multinomial logistic regression,
-with no embedding table and no GPU requirement.
+1,360 training and validation rows. The saved artifact is a joblib pipeline
+of about 0.5 MB: a word TF-IDF matrix over the vocabulary seen in training plus a multinomial
+logistic regression, with no embedding table and no GPU requirement.
 
 ## Evaluation
 

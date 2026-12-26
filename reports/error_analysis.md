@@ -4,15 +4,17 @@ Hand-tagged 45 validation mistakes, including 22 Arabic and 23 English. The samp
 
 The model was fitted on training rows only. Confidence is the probability assigned to the predicted class. Tags are manual interpretations and may overlap in meaning. Each row has one primary tag.
 
+Each CSV row includes the complete review, the source and the quoted evidence. The original label comes from the star rating. A tag describes a possible reason for the mismatch and does not establish that the label is wrong.
+
 ## Primary tags
 
-| Type | Count | Proposed fix |
-| --- | --- | --- |
-| mixed_sentiment | 23 | Test contrast-aware features around but and لكن. |
-| short_context | 8 | Test character features and collect more short reviews. |
-| narrative_or_quote | 7 | Distinguish quoted or story content from the reviewer's judgment. |
-| negation | 5 | Test marking words near English and Arabic negators. |
-| implicit_complaint | 2 | Test features for consequences and repair language. |
+| Type | Arabic | English | Total | Proposed fix |
+| --- | --- | --- | --- | --- |
+| mixed_sentiment | 10 | 13 | 23 | Test contrast-aware features around but and لكن. |
+| short_context | 4 | 4 | 8 | Test character features and collect more short reviews. |
+| narrative_or_quote | 7 | 0 | 7 | Distinguish quoted or story content from the reviewer's judgment. |
+| negation | 1 | 4 | 5 | Test marking words near English and Arabic negators. |
+| implicit_complaint | 0 | 2 | 2 | Test features for consequences and repair language. |
 
 ## Examples
 

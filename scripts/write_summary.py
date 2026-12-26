@@ -37,8 +37,13 @@ Accuracy is {test['accuracy']:.4f}. The stratified dummy scores {test['dummy_mac
 macro F1 on the same split. The test split was previously evaluated during project
 development, so this rerun is a retrospective check.
 
-Arabic macro F1 is {test['per_language']['ar']['macro_f1']:.4f} and English macro F1
-is {test['per_language']['en']['macro_f1']:.4f}. See `reports/metrics.json` for class
+Arabic macro F1 is {test['per_language']['ar']['macro_f1']:.4f} with a bootstrap 95% interval of
+[{test['bootstrap_ci_by_language']['ar'][0]:.4f}, {test['bootstrap_ci_by_language']['ar'][1]:.4f}],
+and English macro F1 is {test['per_language']['en']['macro_f1']:.4f} with
+[{test['bootstrap_ci_by_language']['en'][0]:.4f}, {test['bootstrap_ci_by_language']['en'][1]:.4f}]
+over the same {test['bootstrap_n_resamples']:,} resamples. The Arabic slice is
+{test['per_language']['ar']['n']} rows, so its interval is wide and a small difference between the
+languages should not be read as a stable ordering. See `reports/metrics.json` for class
 metrics and the confusion matrix.
 
 ## Data
@@ -52,7 +57,7 @@ See `DATASET_CARD.md` and `LICENSES.md` for provenance and usage limits.
 
 ## Error analysis
 
-`error_analysis.csv` contains {len(tags)} manually tagged validation
+`error_analysis.csv` contains the full review text and {len(tags)} manually tagged validation
 mistakes, including {ar} Arabic and {en} English examples. It is UTF-8 with BOM
 and sorted by predicted-class confidence. Each row includes an evidence quote,
 primary error type, explanation and proposed fix. The sample is selected by
@@ -63,7 +68,9 @@ The negation experiment changes validation macro F1 from
 The paired bootstrap interval for the difference is
 [{experiment['paired_bootstrap_ci'][0]:.4f}, {experiment['paired_bootstrap_ci'][1]:.4f}].
 The experiment is exploratory because the same validation examples informed the rule.
-The CV-selected model remains the main model.
+The CV-selected model remains the main model. See
+`reports/negation_experiment.md` for per-language results and
+`reports/error_analysis.md` for tag counts and examples.
 
 The copy in `reports/error_analysis.csv` contains the same rows. The older
 `reports/errors_to_review.csv` and `reports/cv.json` are historical artifacts
@@ -78,8 +85,29 @@ with a separate baseline recipe. See `TRANSFORMER.md` and the notebook.
 
 ## Reproduce
 
-Use Python 3.11 and run commands from the project root. The ZIP includes the
-processed splits. If using Git alone, download the source data first as shown below.
+Python 3.11, run from the project root, seed 42 everywhere. The ZIP includes the processed
+splits; a fresh clone does not, so rebuild them first (below) before the steps that read them.
+
+Windows PowerShell
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m scripts.build_dataset
+.venv\Scripts\python.exe -m src.train
+```
+
+macOS and Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m scripts.build_dataset
+python -m src.train
+```
+
+The full command order, on any of the three systems:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -103,9 +131,19 @@ python -m scripts.fetch_english
 python -m scripts.build_dataset
 ```
 
-The English fetch requires internet access. The transformer notebook requires
-its own Colab dependencies and a suitable GPU. The CPU workflow uses the
-processed splits and does not retrain the transformer.
+The English fetch requires internet access. The transformer notebook requires its own
+Colab dependencies, pinned in `requirements-transformer.txt`, and a suitable GPU; the CPU
+workflow uses the processed splits and does not retrain the transformer.
+
+Hardware and runtimes: every CPU number here was recorded on Windows 10
+(Intel64 Family 6 Model 142): 0.32 s to fit the selected pipeline and 0.76 ms per single-review
+prediction over 100 validation reviews, both in `outputs/cpu_benchmark.json`. The whole CPU
+script chain runs in under a minute on that machine. The transformer was trained on a Colab T4
+GPU over three epochs; `TRANSFORMER.md` records the settings.
+
+`predict.py` prints one JSON line per review with the three probabilities and sets
+`low_confidence` (with a warning string) when the top probability is below 0.5, so a review that
+sits between classes is flagged for a human rather than trusted.
 
 ## Limits
 
@@ -174,7 +212,9 @@ disagree with the tone of the text. The model card describes intended use.
 The selected model is `{choice['chosen_model']}`, a word TF-IDF pipeline
 with Arabic normalization and balanced logistic regression. It predicts
 negative, neutral or positive from review text. The final fit uses
-{metrics['rows']['fit']:,} training and validation rows.
+{metrics['rows']['fit']:,} training and validation rows. The saved artifact is a joblib pipeline
+of about 0.5 MB: a word TF-IDF matrix over the vocabulary seen in training plus a multinomial
+logistic regression, with no embedding table and no GPU requirement.
 
 ## Evaluation
 

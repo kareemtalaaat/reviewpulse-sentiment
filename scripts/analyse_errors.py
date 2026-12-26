@@ -29,8 +29,13 @@ def main():
     if rows["proposed_fix"].isna().any():
         raise ValueError("Unknown error type")
     rows = rows.sort_values(["confidence", "validation_id"], ascending=[False, True])
-    columns = ["validation_id", "language", "true_label", "predicted_label", "confidence",
-               "error_type", "quote", "note", "proposed_fix"]
+    rows["split"] = "validation"
+    choice = json.loads(Path("reports/cv_comparison.json").read_text(encoding="utf-8"))
+    rows["model"] = choice["chosen_model"]
+    rows["tag_source"] = "manual"
+    columns = ["validation_id", "split", "language", "source", "text", "true_label",
+               "predicted_label", "confidence", "error_type", "quote", "note",
+               "proposed_fix", "model", "tag_source"]
     rows[columns].to_csv("reports/error_analysis.csv", index=False, encoding="utf-8-sig")
     rows[columns].to_csv("error_analysis.csv", index=False, encoding="utf-8-sig")
     counts = Counter(rows["error_type"])
@@ -42,9 +47,16 @@ def main():
              "", "The model was fitted on training rows only. Confidence is the probability "
              "assigned to the predicted class. Tags are manual interpretations and may overlap "
              "in meaning. Each row has one primary tag.",
-             "", "## Primary tags", "", "| Type | Count | Proposed fix |", "| --- | --- | --- |"]
+             "", "Each CSV row includes the complete review, the source and the quoted "
+             "evidence. The original label comes from the star rating. A tag describes "
+             "a possible reason for the mismatch and does not establish that the label is wrong.",
+             "", "## Primary tags", "", "| Type | Arabic | English | Total | Proposed fix |",
+             "| --- | --- | --- | --- | --- |"]
     for kind, count in counts.most_common():
-        lines.append(f"| {kind} | {count} | {FIXES[kind]} |")
+        subset = rows[rows["error_type"] == kind]
+        ar = int((subset["language"] == "ar").sum())
+        en = int((subset["language"] == "en").sum())
+        lines.append(f"| {kind} | {ar} | {en} | {count} | {FIXES[kind]} |")
     lines += ["", "## Examples", ""]
     for kind in counts:
         for _, row in rows[rows["error_type"] == kind].head(2).iterrows():

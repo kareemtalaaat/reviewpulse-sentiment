@@ -55,9 +55,9 @@ def main():
         best = int(row.argmax())
         top = float(row[best])
         print(json.dumps({"label": classes[best],
-                          "probabilities": {c: round(float(p), 4) for c, p in zip(classes, row)},
                           "low_confidence": top < 0.5,
                           "warning": "low confidence, review by hand" if top < 0.5 else None,
+                          "probabilities": {c: round(float(p), 4) for c, p in zip(classes, row)},
                           "model": variant, "text": doc}, ensure_ascii=False))
 
 
