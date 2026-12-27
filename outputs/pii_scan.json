@@ -1,0 +1,101 @@
+{
+  "files_scanned": 19,
+  "clean": true,
+  "findings": [
+    {
+      "file": "error_analysis.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/results_table_val.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/results_table_test.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/classification_report_transformer_val.txt",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/classification_report_transformer_test.txt",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/improvement_val.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/baseline_cv.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/split_summary.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "data/splits/train.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "data/splits/val.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "data/splits/test.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_dummy_test.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_dummy_val.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_tfidf_char_test.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_tfidf_char_val.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_tfidf_word_test.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_tfidf_word_val.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_transformer_test.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    },
+    {
+      "file": "outputs/predictions_transformer_val.csv",
+      "email_matches": 0,
+      "phone_matches": 0
+    }
+  ]
+}
