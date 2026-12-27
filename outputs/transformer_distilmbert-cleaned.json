@@ -1,0 +1,100 @@
+{
+  "run_name": "distilmbert-cleaned",
+  "input": "cleaned",
+  "epochs": 3.0,
+  "batch_size": 16,
+  "learning_rate": 5e-05,
+  "train_rows": 1680,
+  "val_rows": 360,
+  "trainable_parameters": 14768643,
+  "runtime_seconds_this_invocation": 22.5,
+  "val_accuracy": 0.4611,
+  "val_macro_f1": 0.4605,
+  "eval_history": [
+    {
+      "step": 20,
+      "val_accuracy": 0.3611,
+      "val_macro_f1": 0.349
+    },
+    {
+      "step": 40,
+      "val_accuracy": 0.3694,
+      "val_macro_f1": 0.367
+    },
+    {
+      "step": 60,
+      "val_accuracy": 0.3639,
+      "val_macro_f1": 0.2757
+    },
+    {
+      "step": 80,
+      "val_accuracy": 0.3972,
+      "val_macro_f1": 0.3794
+    },
+    {
+      "step": 100,
+      "val_accuracy": 0.3806,
+      "val_macro_f1": 0.336
+    },
+    {
+      "step": 120,
+      "val_accuracy": 0.3806,
+      "val_macro_f1": 0.3281
+    },
+    {
+      "step": 140,
+      "val_accuracy": 0.4222,
+      "val_macro_f1": 0.4043
+    },
+    {
+      "step": 160,
+      "val_accuracy": 0.45,
+      "val_macro_f1": 0.4482
+    },
+    {
+      "step": 180,
+      "val_accuracy": 0.4333,
+      "val_macro_f1": 0.4282
+    },
+    {
+      "step": 200,
+      "val_accuracy": 0.4472,
+      "val_macro_f1": 0.444
+    },
+    {
+      "step": 220,
+      "val_accuracy": 0.4222,
+      "val_macro_f1": 0.4083
+    },
+    {
+      "step": 240,
+      "val_accuracy": 0.45,
+      "val_macro_f1": 0.4502
+    },
+    {
+      "step": 260,
+      "val_accuracy": 0.4611,
+      "val_macro_f1": 0.4605
+    },
+    {
+      "step": 280,
+      "val_accuracy": 0.4611,
+      "val_macro_f1": 0.4504
+    },
+    {
+      "step": 300,
+      "val_accuracy": 0.4583,
+      "val_macro_f1": 0.4451
+    },
+    {
+      "step": 315,
+      "val_accuracy": 0.4611,
+      "val_macro_f1": 0.4511
+    },
+    {
+      "step": 315,
+      "val_accuracy": 0.4611,
+      "val_macro_f1": 0.4605
+    }
+  ]
+}
