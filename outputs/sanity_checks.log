@@ -1,0 +1,14 @@
+CHECK 1 tokenized batch
+  input_ids: shape=(16, 96) dtype=torch.int64
+  token_type_ids: shape=(16, 96) dtype=torch.int64
+  attention_mask: shape=(16, 96) dtype=torch.int64
+  label mapping used by the project: ['negative', 'neutral', 'positive']
+CHECK 2 overfit one batch (16 reviews, 30 steps)
+  loss first=1.0981 last=0.1737 min=0.1737
+  PASS: the loss fell by more than half
+CHECK 3 tokenizer and model come from the same checkpoint
+  labels.json base model: distilbert-base-multilingual-cased
+  model vocab size: 119547, tokenizer vocab size: 119547
+CHECK 4 label names in the saved model match the project mapping
+  saved id2label: {0: 'negative', 1: 'neutral', 2: 'positive'}
+  PASS
