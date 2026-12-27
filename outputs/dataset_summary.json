@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "rows_total": 2400,
+  "rows_ar": 1200,
+  "rows_en": 1200,
+  "split_sizes": {
+    "train": 1680,
+    "val": 360,
+    "test": 360
+  },
+  "test_rows_ar": 180,
+  "test_rows_en": 180,
+  "duplicate_ids": 0,
+  "label_counts": {
+    "positive": 800,
+    "negative": 800,
+    "neutral": 800
+  },
+  "language_counts": {
+    "ar": 1200,
+    "en": 1200
+  }
+}
