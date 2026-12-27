@@ -1,0 +1,22 @@
+{
+  "overall": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "observed_difference": -0.1485,
+    "mean_difference": -0.147,
+    "ci_lower": -0.2108,
+    "ci_upper": -0.0852,
+    "share_below_zero": 1.0
+  },
+  "arabic": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "observed_difference": -0.0979,
+    "mean_difference": -0.0988,
+    "ci_lower": -0.1829,
+    "ci_upper": -0.013,
+    "share_below_zero": 0.988
+  },
+  "transformer": "transformer",
+  "baseline": "tfidf_word"
+}

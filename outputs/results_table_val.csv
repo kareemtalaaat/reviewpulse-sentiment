@@ -1,0 +1,5 @@
+model,split,rows,accuracy,macro_f1,weighted_f1,macro_f1_ar,rows_ar,macro_f1_en,rows_en,f1_negative,f1_neutral,f1_positive
+dummy,val,360,0.3333,0.1667,0.1667,0.1667,180,0.1667,180,0.5,0.0,0.0
+tfidf_word,val,360,0.6222,0.6205,0.6205,0.5313,180,0.7086,180,0.6946,0.5108,0.656
+tfidf_char,val,360,0.6056,0.6041,0.6041,0.5543,180,0.6505,180,0.7004,0.4848,0.627
+transformer,val,360,0.475,0.4719,0.4719,0.4334,180,0.5079,180,0.4444,0.4638,0.5076
