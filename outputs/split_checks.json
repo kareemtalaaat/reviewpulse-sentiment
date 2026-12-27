@@ -1,0 +1,97 @@
+{
+  "id_overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "duplicate_ids_in_dataset": 0,
+  "duplicate_texts_in_dataset": 0,
+  "cells_present": {
+    "train": [
+      [
+        "ar",
+        "negative"
+      ],
+      [
+        "ar",
+        "neutral"
+      ],
+      [
+        "ar",
+        "positive"
+      ],
+      [
+        "en",
+        "negative"
+      ],
+      [
+        "en",
+        "neutral"
+      ],
+      [
+        "en",
+        "positive"
+      ]
+    ],
+    "val": [
+      [
+        "ar",
+        "negative"
+      ],
+      [
+        "ar",
+        "neutral"
+      ],
+      [
+        "ar",
+        "positive"
+      ],
+      [
+        "en",
+        "negative"
+      ],
+      [
+        "en",
+        "neutral"
+      ],
+      [
+        "en",
+        "positive"
+      ]
+    ],
+    "test": [
+      [
+        "ar",
+        "negative"
+      ],
+      [
+        "ar",
+        "neutral"
+      ],
+      [
+        "ar",
+        "positive"
+      ],
+      [
+        "en",
+        "negative"
+      ],
+      [
+        "en",
+        "neutral"
+      ],
+      [
+        "en",
+        "positive"
+      ]
+    ]
+  },
+  "seed_recreates_splits": true,
+  "sizes": {
+    "rows_ar": 1200,
+    "rows_en": 1200,
+    "test_ar": 180,
+    "test_en": 180
+  },
+  "all_checks_passed": true
+}
