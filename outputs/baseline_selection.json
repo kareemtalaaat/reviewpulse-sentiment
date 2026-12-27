@@ -1,0 +1,19 @@
+{
+  "cv_mean_macro_f1": {
+    "tfidf_char": 0.5667,
+    "tfidf_word": 0.5663,
+    "dummy": 0.1667
+  },
+  "cv_std_macro_f1": {
+    "tfidf_char": 0.0352,
+    "tfidf_word": 0.0328,
+    "dummy": 0.0
+  },
+  "top_by_mean": "tfidf_char",
+  "within_one_std": [
+    "tfidf_char",
+    "tfidf_word"
+  ],
+  "selected": "tfidf_word",
+  "rule": "highest mean macro F1; if the top two are within one standard deviation, the cheaper model wins"
+}
