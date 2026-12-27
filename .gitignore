@@ -1,0 +1,23 @@
+# Data files are not redistributed: neither the LABR nor the Yelp licence
+# allows it, and the brief says not to commit them.
+data/raw/
+data/processed/
+
+# Model weights and checkpoints stay out of the repository for the same reason.
+models/
+*.joblib
+*.safetensors
+*.bin
+*.pt
+
+# Environment and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Tokens: there should never be one, and this keeps one out if it appears.
+.env
+*.token

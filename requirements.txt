@@ -1,0 +1,15 @@
+# Dependencies for ReviewPulse
+
+Versions are the exact versions the recorded runs used, on Python 3.10.
+PyTorch is installed from the CPU index (see README) and pinned here too.
+
+torch==2.14.1
+transformers==5.20.2
+accelerate==1.15.0
+datasets==5.2.0
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy==2.2.6
+matplotlib==3.10.9
+joblib==1.6.0
+pyarrow==25.0.1
