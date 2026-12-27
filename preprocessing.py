@@ -14,7 +14,9 @@ import re
 # ---------------------------------------------------------------- regexes ----
 URL_RE = re.compile(r"https?://\S+|www\.\S+")
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
-PHONE_RE = re.compile(r"(?<![0-9A-Za-z])\+?\d{2,4}(?:[ -]\d{2,4}){2,}(?![0-9A-Za-z])")
+# Deliberately broad: a review that carries a real phone number is worth
+# over-redacting, and the mask only ever replaces digits and separators.
+PHONE_RE = re.compile(r"(?<!\d)(?:\+?\d[\d\s().-]{7,}\d)(?!\d)")
 HTML_RE = re.compile(r"<[^>]+>")
 MULTISPACE_RE = re.compile(r"\s+")
 
