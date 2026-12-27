@@ -1,0 +1,8 @@
+error_type,ar,en,total
+subtle_wording,43,20,63
+mixed_sentiment,13,16,29
+label_noise,15,9,24
+very_short,7,1,8
+sarcasm,2,3,5
+negation,2,3,5
+dialect_arabizi,2,0,2

@@ -1,0 +1,9 @@
+{
+  "label_noise": "the star rating and the words disagree",
+  "sarcasm": "the words say the opposite of the intended meaning",
+  "negation": "a negation or exception is missed or attached to the wrong word",
+  "mixed_sentiment": "the review contains both praise and complaint",
+  "dialect_arabizi": "Egyptian dialect, Arabizi or code-switching the model mishandles",
+  "very_short": "a few words with no context",
+  "subtle_wording": "the sentiment is carried by understated or literary wording the bag-of-words model does not weight"
+}
